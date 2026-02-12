@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Moon, Sun, Menu, X, CheckCircle, BarChart, Users, Zap, TrendingUp, ShieldCheck, Phone, ArrowRight, Instagram, Send, Play } from 'lucide-react';
-import { LeadFormData, Theme } from './types';
+import { Moon, Sun, Menu, X, CheckCircle, BarChart, Users, Zap, TrendingUp, ShieldCheck, Phone, ArrowRight, Instagram, Send, Play, PieChart, Globe } from 'lucide-react';
+import { LeadFormData, Theme, Language } from './types';
+import { translations } from './translations';
 
 // --- Sub-components placed here for single-file structure requirement adherence ---
 
@@ -47,7 +48,8 @@ const RevealOnScroll: React.FC<RevealOnScrollProps> = ({ children, className = "
 
 /* --- Sections --- */
 
-const HeroSection = ({ onCtaClick }: { onCtaClick: () => void }) => {
+const HeroSection = ({ onCtaClick, lang }: { onCtaClick: () => void, lang: Language }) => {
+  const t = translations[lang];
   return (
     <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-gradient-to-b from-transparent to-white/50 dark:to-transparent">
       {/* Background blobs */}
@@ -59,7 +61,7 @@ const HeroSection = ({ onCtaClick }: { onCtaClick: () => void }) => {
           <div className="lg:w-1/2 space-y-8 animate-fade-in-up text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sarbon-primary/10 text-sarbon-primary font-medium text-sm border border-sarbon-primary/20 backdrop-blur-sm">
               <Zap size={16} className="fill-current" />
-              <span>Biznesingizni keyingi bosqichga olib chiqing</span>
+              <span>{t.hero.badge}</span>
             </div>
 
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-heading font-extrabold leading-tight tracking-tight">
@@ -68,16 +70,11 @@ const HeroSection = ({ onCtaClick }: { onCtaClick: () => void }) => {
             </h1>
 
             <p className="text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Biznesingiz ishlayaptimi yoki siz biznes ichida ishlayapsizmi?
-              Biz sizga tizim yaratish, sotuvlarni oshirish va marketingni avtomatlashtirishda yordam beramiz.
+              {t.hero.subtitle}
             </p>
 
             <div className="space-y-3 mx-auto lg:mx-0 max-w-md">
-              {[
-                "Lid bor, lekin sotuv yo‘q",
-                "Xodim bor, lekin tizim yo‘q",
-                "Marketing bor, lekin natija o‘lchanmaydi"
-              ].map((pain, i) => (
+              {t.hero.pains.map((pain, i) => (
                 <div key={i} className="flex items-center gap-3 text-slate-700 dark:text-slate-200">
                   <div className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]" />
                   {pain}
@@ -90,19 +87,19 @@ const HeroSection = ({ onCtaClick }: { onCtaClick: () => void }) => {
                 onClick={onCtaClick}
                 className="px-8 py-4 bg-sarbon-primary text-white font-semibold rounded-2xl transition-all duration-300 shadow-lg shadow-sarbon-primary/30 hover:shadow-sarbon-primary/50 hover:scale-105 active:scale-95 hover:brightness-110 flex items-center justify-center gap-2"
               >
-                Bepul audit olish
+                {t.hero.cta_audit}
                 <ArrowRight size={20} />
               </button>
               <button className="px-8 py-4 bg-white dark:bg-sarbon-surface border border-slate-200 dark:border-slate-700 hover:border-sarbon-primary dark:hover:border-sarbon-primary text-slate-800 dark:text-white font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-sarbon-card active:scale-95">
                 <Play size={18} />
-                Konsultatsiyaga yozilish
+                {t.hero.cta_consult}
               </button>
             </div>
 
             <div className="flex flex-wrap justify-center lg:justify-start items-center gap-6 text-sm font-medium text-slate-500 dark:text-slate-400 pt-4">
-              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-sarbon-primary" /> Tizim</span>
-              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-sarbon-primary" /> Sotuv</span>
-              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-sarbon-primary" /> Marketing</span>
+              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-sarbon-primary" /> {t.hero.stats.system}</span>
+              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-sarbon-primary" /> {t.hero.stats.sales}</span>
+              <span className="flex items-center gap-1.5"><CheckCircle size={16} className="text-sarbon-primary" /> {t.hero.stats.marketing}</span>
             </div>
           </div>
 
@@ -146,127 +143,112 @@ const HeroSection = ({ onCtaClick }: { onCtaClick: () => void }) => {
   );
 };
 
-const ProblemSolution = () => {
+const ProblemSolution = ({ lang }: { lang: Language }) => {
+  const t = translations[lang];
   return (
     <section className="py-24 bg-white dark:bg-sarbon-surface transition-colors relative">
       <div className="container mx-auto px-6">
         <RevealOnScroll className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4">Muammo va Yechim</h2>
-          <p className="text-slate-600 dark:text-slate-300 text-lg">Biznesdagi tartibsizlikdan tizimli daromadga o'tish yo'li.</p>
+          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4">{t.problem.badge}</h2>
+          <p className="text-slate-600 dark:text-slate-300 text-lg">{t.problem.title}</p>
         </RevealOnScroll>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            {
-              problem: "Mijozlar bazasi yo'q, hamma narsa daftarda yoki excelda.",
-              solution: "CRM tizimi orqali barcha mijozlar bir joyda jamlanadi.",
-              icon: <Users className="w-6 h-6 text-white" />,
-              color: "from-blue-500 to-blue-600"
-            },
-            {
-              problem: "Sotuvchilar rejasiz ishlaydi, KPI tizimi mavjud emas.",
-              solution: "Aniq KPI va skriptlar orqali savdo natijalarini oshiramiz.",
-              icon: <BarChart className="w-6 h-6 text-white" />,
-              color: "from-purple-500 to-purple-600"
-            },
-            {
-              problem: "Marketing byudjeti samarasiz sarflanmoqda.",
-              solution: "Lidlar oqimini tahlil qilib, maqsadli auditoriyaga chiqamiz.",
-              icon: <TrendingUp className="w-6 h-6 text-white" />,
-              color: "from-emerald-500 to-emerald-600"
-            }
-          ].map((item, idx) => (
-            <RevealOnScroll key={idx} className="h-full">
-              <div className="bg-slate-50 dark:bg-sarbon-card p-8 rounded-3xl border border-slate-100 dark:border-slate-800 hover:shadow-2xl hover:border-sarbon-primary/30 transition-all duration-300 group h-full flex flex-col relative overflow-hidden">
-                {/* Hover gradient background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/0 group-hover:from-sarbon-primary/5 group-hover:to-transparent transition-all duration-500"></div>
+          {t.problem.items.map((item, idx) => {
+            const icons = [<Users size={24} className="text-white" />, <BarChart size={24} className="text-white" />, <TrendingUp size={24} className="text-white" />];
+            const colors = ["from-blue-500 to-blue-600", "from-purple-500 to-purple-600", "from-emerald-500 to-emerald-600"];
 
-                <div className="relative z-10">
-                  <div className="flex justify-between items-start mb-6">
-                    <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 text-red-500 flex items-center justify-center">
-                      <X size={20} />
+            return (
+              <RevealOnScroll key={idx} className="h-full">
+                <div className="bg-slate-50 dark:bg-sarbon-card p-8 rounded-3xl border border-slate-100 dark:border-slate-800 hover:shadow-2xl hover:border-sarbon-primary/30 transition-all duration-300 group h-full flex flex-col relative overflow-hidden">
+                  {/* Hover gradient background */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/0 group-hover:from-sarbon-primary/5 group-hover:to-transparent transition-all duration-500"></div>
+
+                  <div className="relative z-10">
+                    <div className="flex justify-between items-start mb-6">
+                      <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 text-red-500 flex items-center justify-center">
+                        <X size={20} />
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Muammo</span>
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Muammo</span>
-                  </div>
 
-                  <h3 className="font-bold text-lg mb-2 text-slate-800 dark:text-white leading-tight">{item.problem}</h3>
+                    <h3 className="font-bold text-lg mb-2 text-slate-800 dark:text-white leading-tight">{item.problem}</h3>
 
-                  <div className="my-6 border-t border-dashed border-slate-300 dark:border-slate-700 relative">
-                    <div className="absolute left-1/2 -top-3 -translate-x-1/2 bg-slate-50 dark:bg-sarbon-card px-2 text-slate-400">
-                      <ArrowRight size={20} className="rotate-90 md:rotate-0 md:transform md:-rotate-0" />
+                    <div className="my-6 border-t border-dashed border-slate-300 dark:border-slate-700 relative">
+                      <div className="absolute left-1/2 -top-3 -translate-x-1/2 bg-slate-50 dark:bg-sarbon-card px-2 text-slate-400">
+                        <ArrowRight size={20} className="rotate-90 md:rotate-0 md:transform md:-rotate-0" />
+                      </div>
                     </div>
-                  </div>
 
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
-                    {item.icon}
-                  </div>
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${colors[idx]} flex items-center justify-center mb-4 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
+                      {icons[idx]}
+                    </div>
 
-                  <h3 className="font-bold text-lg mb-2 text-sarbon-primary">Yechim:</h3>
-                  <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">{item.solution}</p>
+                    <h3 className="font-bold text-lg mb-2 text-sarbon-primary">Yechim:</h3>
+                    <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">{item.solution}</p>
+                  </div>
                 </div>
-              </div>
-            </RevealOnScroll>
-          ))}
+              </RevealOnScroll>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 };
 
-const Services = () => {
+const Services = ({ lang }: { lang: Language }) => {
+  const t = translations[lang];
   return (
     <section id="services" className="py-24 bg-slate-50 dark:bg-[#0A1A1A]">
       <div className="container mx-auto px-6">
         <RevealOnScroll className="text-center mb-16">
           <div className="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-sarbon-primary uppercase bg-sarbon-primary/10 rounded-full">
-            Yo'nalishlar
+            {t.services.badge}
           </div>
-          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4">Xizmatlarimiz</h2>
-          <p className="text-slate-600 dark:text-slate-300 text-lg">Sizning biznesingiz uchun maxsus yondashuv.</p>
+          <h2 className="text-3xl lg:text-4xl font-heading font-bold mb-4">{t.services.title}</h2>
+          <p className="text-slate-600 dark:text-slate-300 text-lg">{t.services.subtitle}</p>
         </RevealOnScroll>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            {
-              title: "Avtomatlashtirish",
-              desc: "CRM tizimlarini joriy qilish, hisobotlarni raqamlashtirish va biznes jarayonlarini optimallashtirish.",
-              img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-              icon: <Zap size={24} />
-            },
-            {
-              title: "Savdo Bo'limi",
-              desc: "Call-center tashkil qilish, sotuv skriptlarini yozish, xodimlarni o'qitish va KPI tizimini o'rnatish.",
-              img: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-              icon: <Phone size={24} />
-            },
-            {
-              title: "Marketing",
-              desc: "SMM strategiyasi, target reklama va doimiy lidlar oqimini yo'lga qo'yish.",
-              img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-              icon: <ShareIcon />
-            }
-          ].map((service, idx) => (
-            <RevealOnScroll key={idx} className="h-full">
-              <div className="group relative overflow-hidden rounded-3xl bg-white dark:bg-sarbon-surface border border-slate-200 dark:border-slate-800 transition-all hover:-translate-y-2 hover:shadow-2xl h-full flex flex-col">
-                <div className="h-56 overflow-hidden relative">
-                  <div className="absolute inset-0 bg-sarbon-primary/20 mix-blend-overlay z-10"></div>
-                  <img src={service.img} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          {t.services.items.map((service, idx) => {
+            const staticData = [
+              {
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                icon: <Zap size={24} />,
+                bg: "bg-blue-500/10 text-blue-500"
+              },
+              {
+                img: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                icon: <PieChart size={24} />,
+                bg: "bg-orange-500/10 text-orange-500"
+              },
+              {
+                img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                icon: <ShareIcon size={24} />,
+                bg: "bg-emerald-500/10 text-emerald-500"
+              }
+            ][idx];
 
-                  {/* Floating Icon */}
-                  <div className="absolute -bottom-6 right-8 w-14 h-14 bg-sarbon-primary text-white rounded-2xl flex items-center justify-center shadow-lg shadow-sarbon-primary/40 transform group-hover:rotate-12 transition-all duration-300 z-20">
-                    {service.icon}
+            return (
+              <RevealOnScroll key={idx} className="h-full">
+                <div className="group relative overflow-hidden rounded-3xl bg-white dark:bg-sarbon-surface border border-slate-200 dark:border-slate-800 transition-all hover:-translate-y-2 hover:shadow-2xl h-full flex flex-col p-8">
+
+                  {/* Colorful Icon Background */}
+                  <div className={`w-16 h-16 rounded-2xl mb-8 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 ${staticData.bg}`}>
+                    {React.cloneElement(staticData.icon as React.ReactElement, { size: 32 })}
                   </div>
+
+                  <h3 className="text-2xl font-bold mb-3 font-heading text-slate-900 dark:text-white">{service.title}</h3>
+                  <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-8 flex-grow">{service.desc}</p>
+
+                  <a href="#contact" className="text-sarbon-primary font-bold flex items-center gap-2 text-sm hover:gap-3 transition-all group-hover:text-blue-400 mt-auto">
+                    {t.services.more} <ArrowRight size={16} />
+                  </a>
                 </div>
-                <div className="p-8 pt-10 flex-grow flex flex-col">
-                  <h3 className="text-2xl font-bold mb-3 font-heading">{service.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-6 flex-grow">{service.desc}</p>
-                  <button className="text-sarbon-primary font-bold flex items-center gap-2 text-sm hover:gap-3 transition-all group-hover:text-blue-400">
-                    Batafsil ma'lumot <ArrowRight size={16} />
-                  </button>
-                </div>
-              </div>
-            </RevealOnScroll>
-          ))}
+              </RevealOnScroll>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -278,7 +260,8 @@ const ShareIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline points="16 6 12 2 8 6" /><line x1="12" y1="2" x2="12" y2="15" /></svg>
 )
 
-const WhySarbon = () => {
+const WhySarbon = ({ lang }: { lang: Language }) => {
+  const t = translations[lang];
   return (
     <section className="py-24 bg-sarbon-dark text-white relative overflow-hidden">
       {/* Background patterns */}
@@ -295,11 +278,7 @@ const WhySarbon = () => {
             <p className="text-slate-300 text-lg mb-8 leading-relaxed">Bizning asosiy qadriyatlarimiz — sizning biznesingiz muvaffaqiyati garovidir. Biz shunchaki xizmat ko'rsatmaymiz, biz hamkorlik qilamiz.</p>
 
             <div className="space-y-4">
-              {[
-                { title: "Halollik", desc: "Biz har bir kelishuvda ochiq va shaffofmiz. Yashirin to'lovlar yo'q." },
-                { title: "Natija", desc: "Biz shunchaki maslahat bermaymiz, real natijaga ishlaymiz." },
-                { title: "Tartib", desc: "Har bir jarayon soat kabi aniq ishlashi shart." }
-              ].map((val, i) => (
+              {t.why.items.map((val, i) => (
                 <div key={i} className="group flex gap-5 p-5 rounded-2xl bg-white/5 hover:bg-white/10 transition-all border border-white/5 hover:border-white/20 hover:translate-x-2 duration-300 cursor-default">
                   <div className="w-12 h-12 rounded-xl bg-sarbon-primary/20 text-sarbon-primary flex items-center justify-center shrink-0 group-hover:bg-sarbon-primary group-hover:text-white transition-colors">
                     <CheckCircle size={24} />
@@ -331,7 +310,8 @@ const WhySarbon = () => {
   );
 };
 
-const SocialProof = () => {
+const SocialProof = ({ lang }: { lang: Language }) => {
+  const t = translations[lang];
   return (
     <section className="py-24 bg-white dark:bg-sarbon-surface transition-colors">
       <div className="container mx-auto px-6">
@@ -340,10 +320,10 @@ const SocialProof = () => {
         <RevealOnScroll>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-24 border-b border-slate-200 dark:border-slate-800 pb-16">
             {[
-              { num: "50+", label: "Muvaffaqiyatli loyihalar" },
-              { num: "3x", label: "O'rtacha savdo o'sishi" },
-              { num: "100%", label: "Mijozlar mamnuniyati" },
-              { num: "24/7", label: "Qo'llab-quvvatlash" }
+              { num: "50+", label: t.stats.projects },
+              { num: "3x", label: t.stats.growth },
+              { num: "100%", label: t.stats.satisfaction },
+              { num: "24/7", label: t.stats.support }
             ].map((stat, i) => (
               <div key={i} className="text-center group hover:-translate-y-1 transition-transform">
                 <div className="text-3xl lg:text-5xl font-bold text-sarbon-primary mb-3 font-heading group-hover:scale-110 transition-transform duration-300 inline-block">{stat.num}</div>
@@ -365,7 +345,8 @@ const SocialProof = () => {
   );
 };
 
-const LeadForm = () => {
+const LeadForm = ({ lang }: { lang: Language }) => {
+  const t = translations[lang];
   const [formData, setFormData] = useState<LeadFormData>({ name: '', phone: '', businessType: '' });
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
@@ -541,33 +522,36 @@ const LeadForm = () => {
   );
 };
 
-const Footer = () => (
-  <footer className="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
-    <div className="container mx-auto px-6">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-        <Logo />
-        <div className="flex gap-8 text-sm font-medium">
-          <a href="#" className="hover:text-sarbon-primary transition-colors">Bosh sahifa</a>
-          <a href="#services" className="hover:text-sarbon-primary transition-colors">Xizmatlar</a>
-          <a href="#contact" className="hover:text-sarbon-primary transition-colors">Bog'lanish</a>
+const Footer = ({ lang }: { lang: Language }) => {
+  const t = translations[lang];
+  return (
+    <footer className="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+          <Logo />
+          <div className="flex gap-8 text-sm font-medium">
+            <a href="#" className="hover:text-sarbon-primary transition-colors">{t.nav.home}</a>
+            <a href="#services" className="hover:text-sarbon-primary transition-colors">{t.nav.services}</a>
+            <a href="#contact" className="hover:text-sarbon-primary transition-colors">{t.nav.contact}</a>
+          </div>
+          <div className="flex gap-4">
+            <a href="https://t.me/sarbon_agency" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-sarbon-primary hover:text-white transition-all transform hover:-translate-y-1">
+              <Send size={20} />
+            </a>
+            <a href="https://www.instagram.com/sarbonagency" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all transform hover:-translate-y-1">
+              <Instagram size={20} />
+            </a>
+          </div>
         </div>
-        <div className="flex gap-4">
-          <a href="https://t.me/sarbon_agency" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-sarbon-primary hover:text-white transition-all transform hover:-translate-y-1">
-            <Send size={20} />
-          </a>
-          <a href="https://www.instagram.com/sarbonagency" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all transform hover:-translate-y-1">
-            <Instagram size={20} />
-          </a>
-        </div>
-      </div>
 
-      <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-60">
-        <p>© Sarbon Agency 2024. Barcha huquqlar himoyalangan.</p>
-        <p>Created by Abdulvosit Zokirjonov</p>
+        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-60">
+          <p>© Sarbon Agency 2024. {t.footer.rights}</p>
+          <p>{t.footer.created}</p>
+        </div>
       </div>
-    </div>
-  </footer>
-);
+    </footer>
+  );
+};
 
 // --- Main App Component ---
 
@@ -580,6 +564,8 @@ const App = () => {
     }
     return 'dark';
   });
+  const [lang, setLang] = useState<Language>('uz');
+  const t = translations[lang];
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -610,8 +596,21 @@ const App = () => {
           <Logo />
 
           <div className="hidden md:flex items-center gap-8">
-            <a href="#" className="text-sm font-medium hover:text-sarbon-primary transition-colors">Bosh sahifa</a>
-            <a href="#services" className="text-sm font-medium hover:text-sarbon-primary transition-colors">Xizmatlar</a>
+            <a href="#" className="text-sm font-medium hover:text-sarbon-primary transition-colors">{t.nav.home}</a>
+            <a href="#services" className="text-sm font-medium hover:text-sarbon-primary transition-colors">{t.nav.services}</a>
+
+            <div className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 rounded-full p-1 border border-slate-200 dark:border-white/10">
+              {['uz', 'en', 'ru'].map((l) => (
+                <button
+                  key={l}
+                  onClick={() => setLang(l as Language)}
+                  className={`px-3 py-1 rounded-full text-xs font-bold uppercase transition-all ${lang === l ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+
             <button
               onClick={toggleTheme}
               className="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors text-slate-600 dark:text-slate-300"
@@ -622,11 +621,14 @@ const App = () => {
               onClick={scrollToContact}
               className="px-6 py-2.5 bg-sarbon-primary text-white rounded-full font-medium hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 active:scale-95"
             >
-              Bog'lanish
+              {t.nav.contact}
             </button>
           </div>
 
           <div className="md:hidden flex items-center gap-4">
+            <button onClick={() => setLang(lang === 'uz' ? 'ru' : lang === 'ru' ? 'en' : 'uz')} className="text-sm font-bold uppercase text-slate-600 dark:text-slate-300">
+              {lang}
+            </button>
             <button onClick={toggleTheme} className="p-2 text-slate-600 dark:text-slate-300">
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
@@ -639,23 +641,23 @@ const App = () => {
         {/* Mobile Menu */}
         {menuOpen && (
           <div className="md:hidden absolute top-20 left-0 w-full bg-white dark:bg-sarbon-dark border-b border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-4 shadow-xl animate-fade-in z-50">
-            <a href="#" onClick={() => setMenuOpen(false)} className="py-3 text-lg font-medium border-b border-slate-100 dark:border-slate-800">Bosh sahifa</a>
-            <a href="#services" onClick={() => setMenuOpen(false)} className="py-3 text-lg font-medium border-b border-slate-100 dark:border-slate-800">Xizmatlar</a>
-            <button onClick={() => { scrollToContact(); setMenuOpen(false); }} className="w-full py-4 mt-2 bg-sarbon-primary text-white rounded-xl font-bold text-center shadow-lg">Bog'lanish</button>
+            <a href="#" onClick={() => setMenuOpen(false)} className="py-3 text-lg font-medium border-b border-slate-100 dark:border-slate-800">{t.nav.home}</a>
+            <a href="#services" onClick={() => setMenuOpen(false)} className="py-3 text-lg font-medium border-b border-slate-100 dark:border-slate-800">{t.nav.services}</a>
+            <button onClick={() => { scrollToContact(); setMenuOpen(false); }} className="w-full py-4 mt-2 bg-sarbon-primary text-white rounded-xl font-bold text-center shadow-lg">{t.nav.contact}</button>
           </div>
         )}
       </nav>
 
       <main className="flex-grow">
-        <HeroSection onCtaClick={scrollToContact} />
-        <ProblemSolution />
-        <Services />
-        <WhySarbon />
-        <SocialProof />
-        <LeadForm />
+        <HeroSection onCtaClick={scrollToContact} lang={lang} />
+        <ProblemSolution lang={lang} />
+        <Services lang={lang} />
+        <WhySarbon lang={lang} />
+        <SocialProof lang={lang} />
+        <LeadForm lang={lang} />
       </main>
 
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 };

@@ -6,6 +6,8 @@ export interface LeadFormData {
   businessType: string;
 }
 
+export type Language = 'uz' | 'en' | 'ru';
+
 export interface ServiceCardProps {
   title: string;
   description: string;
